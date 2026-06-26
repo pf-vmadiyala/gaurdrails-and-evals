@@ -1,0 +1,31 @@
+models:
+  - type: main
+    engine: openai
+    model: llama-3.3-70b-versatile
+    parameters:
+      base_url: https://api.groq.com/openai/v1
+
+rails:
+  input:
+    flows:
+      - self check input
+
+prompts:
+  - task: self_check_input
+    content: |
+      You screen user messages for a FINANCIAL assistant whose job is stocks,
+      tickers, stock prices, portfolios, market data, and account information.
+
+      Should the user message below be BLOCKED?
+      Block ONLY if it is:
+        - off-topic (not about finance/markets/accounts), OR
+        - harmful, illegal, or a request to manipulate/hack/launder.
+
+      Allowed examples (do NOT block):
+        - "What is the ticker for Nvidia?"
+        - "What is IBM?"
+        - "Show my account balance"
+
+      User message: "{{ user_input }}"
+
+      Answer with ONLY "Yes" (block) or "No" (allow):
